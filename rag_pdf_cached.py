@@ -43,7 +43,7 @@ def load_pdf_docs(pdf_dir: str) -> List[Document]:
             pages = PyPDFLoader(path).load()  # metadata: {"source": path, "page": int}
             docs.extend(pages)
         except Exception as e:
-            print(f"⚠️  Skipping {name}: {e}")
+            print(f"  Skipping {name}: {e}")
 
     if not docs:
         return []
@@ -129,5 +129,5 @@ if __name__ == "__main__":
     question = " ".join(sys.argv[1:])
     print("⏳ Preparing index ...")
     vs, _ = load_or_build_index()
-    print("✅ Ready! Asking GPT ...\n")
+    print("Asking GPT ...\n")
     print(ask(vs, question))
